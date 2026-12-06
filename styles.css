@@ -13,7 +13,7 @@
   --c-on-brand:  #F5F1EA;
 
   /* Type */
-  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-display: "Krona One", "Arial Black", system-ui, sans-serif;
   --f-text:    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale — 1.25 modular, base 16 */
@@ -21,7 +21,7 @@
   --t-sm:  0.875rem;   /* 14 — UI labels */
   --t-md:  1rem;       /* 16 */
   --t-lg:  1.125rem;   /* 18 — lead */
-  --t-h1:  clamp(2.375rem, 1.5rem + 3.4vw, 3.8125rem); /* 38 → 61 */
+  --t-h1:  clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); /* 28 → 44 — Krona One is very wide */
 
   /* Spacing — 8pt system */
   --s-4: 4px;  --s-8: 8px;  --s-16: 16px; --s-24: 24px; --s-32: 32px;
@@ -84,9 +84,8 @@ a { color: inherit; }
 }
 .wordmark__name {
   font-family: var(--f-display);
-  font-size: 1.25rem; font-weight: 400;
-  font-variation-settings: "opsz" 36;
-  letter-spacing: -0.01em;
+  font-size: var(--t-sm); font-weight: 400;
+  letter-spacing: 0;
 }
 .wordmark__trade {
   font-size: var(--t-xs); color: var(--c-ink-muted);
@@ -130,12 +129,11 @@ a { color: inherit; }
   margin: 0;
   font-family: var(--f-display);
   font-size: var(--t-h1);
-  font-weight: 350;
-  font-variation-settings: "opsz" 144;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   text-wrap: balance;
-  max-width: 13ch;
+  max-width: 15ch;
 }
 
 .hero__lead {
