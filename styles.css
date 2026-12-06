@@ -50,7 +50,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  padding-bottom: calc(var(--s-96) + env(safe-area-inset-bottom)); /* room for mobile call bar */
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -104,7 +103,7 @@ a { color: inherit; }
 .header__phone:hover { color: var(--c-brand); }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: var(--s-32) var(--s-48); }
+.hero { padding-block: var(--s-24) var(--s-48); }
 
 .hero__grid {
   display: grid;
@@ -137,7 +136,7 @@ a { color: inherit; }
 }
 
 .hero__lead {
-  margin: var(--s-24) 0 0;
+  margin: var(--s-16) 0 0;
   max-width: 34rem;           /* ~60–65 characters */
   font-size: var(--t-lg);
   line-height: 1.6;
@@ -145,10 +144,7 @@ a { color: inherit; }
   text-wrap: pretty;
 }
 
-.hero__actions {
-  display: flex; flex-wrap: wrap; gap: var(--s-16);
-  margin-top: var(--s-32);
-}
+.hero__actions { margin-top: var(--s-24); }
 
 /* Buttons — two styles only */
 .btn {
@@ -167,7 +163,10 @@ a { color: inherit; }
 .btn--secondary { border-color: var(--c-ink); color: var(--c-ink); background: transparent; }
 .btn--secondary:hover { background: var(--c-ink); color: var(--c-bg); }
 
-.hero__call { display: none; } /* mobile uses the sticky call bar */
+/* Mobile: shorter lead, two equal full-width buttons */
+.lead-more, .btn__extra { display: none; }
+.hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); }
+.hero__actions .btn { padding-inline: var(--s-16); }
 
 .facts {
   list-style: none; margin: 0; padding: 0;
@@ -201,18 +200,14 @@ a { color: inherit; }
   color: var(--c-ink-muted);
 }
 
-/* ---------- Mobile call bar ---------- */
-.callbar {
-  position: fixed; inset: auto 0 0 0; z-index: 10;
-  padding: var(--s-8) var(--margin) calc(var(--s-8) + env(safe-area-inset-bottom));
-  background: var(--c-bg);
-  border-top: 1px solid var(--c-line);
-}
-.callbar__btn { width: 100%; min-height: 56px; }
-
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) {
   .hero { padding-block: var(--s-48) var(--s-64); }
+  .lead-more { display: inline; }
+  .btn__extra { display: inline; }
+  .hero__lead { margin-top: var(--s-24); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-16); margin-top: var(--s-32); }
+  .hero__actions .btn { padding-inline: var(--s-24); }
   .facts { grid-template-columns: repeat(3, 1fr); gap: var(--s-24); }
   .hero__media { gap: var(--s-24); }
   .photo--inset { margin-top: var(--s-96); }
@@ -220,9 +215,6 @@ a { color: inherit; }
 
 /* ---------- Desktop: 12-col split hero ---------- */
 @media (min-width: 1024px) {
-  body { padding-bottom: 0; }
-  .callbar { display: none; }
-  .hero__call { display: inline-flex; }
 
   .hero {
     min-height: calc(100svh - var(--header-h) - 1px);
